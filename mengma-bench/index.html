@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mengmaai.pro 生图横评 · 5 模型同 prompt</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --border:#30363d; --txt:#e6edf3; --dim:#8b949e; --gold:#d29922; --green:#3fb950; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--txt); font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif; padding:32px 20px; }
+  h1 { font-size:22px; margin-bottom:6px; }
+  .sub { color:var(--dim); font-size:13px; margin-bottom:28px; line-height:1.7; }
+  .sub b { color:var(--gold); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:20px; max-width:1400px; margin:0 auto; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; overflow:hidden; }
+  .card.best { border-color:var(--green); box-shadow:0 0 18px rgba(63,185,80,.15); }
+  .card img { width:100%; display:block; cursor:zoom-in; }
+  .meta { padding:14px 16px; }
+  .model { font-size:15px; font-weight:600; margin-bottom:8px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .badge { font-size:11px; padding:2px 8px; border-radius:10px; background:var(--gold); color:#000; font-weight:700; }
+  .badge.good { background:var(--green); }
+  .badge.bad { background:#f85149; }
+  .row { font-size:13px; color:var(--dim); line-height:1.9; }
+  .row b { color:var(--txt); }
+  .prompt { max-width:1400px; margin:0 auto 24px; background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 18px; font-size:13px; color:var(--dim); line-height:1.8; }
+  .prompt b { color:var(--txt); }
+</style>
+</head>
+<body>
+<h1>mengmaai.pro 生图横评</h1>
+<div class="sub">同一 prompt × 5 模型实测（2026-12-14）· 全部 1024×1024 · 逐张已做结构/文字/质感评审 · <b>点击图片看原图</b>（每张 2.2–2.8MB PNG）</div>
+<div class="prompt"><b>Prompt：</b>特写人像摄影：一位25岁亚洲女性坐在咖啡馆窗边看书，暖金色午后阳光透过玻璃洒在脸上，浅景深背景虚化，桌面有一杯拿铁拉花和一张手写便签写着「今日特惠」，真实胶片质感，8K细节<br><b>考察点：</b>①人脸/手部解剖 ②中文文字渲染 ③胶片质感 ④AI瑕疵</div>
+<div class="grid">
+  <div class="card best">
+    <img src="mengma_gpt-image-2.5-sunburst.png" loading="lazy" alt="2.5-sunburst">
+    <div class="meta">
+      <div class="model">gpt-image-2.5-sunburst <span class="badge good">推荐主力</span></div>
+      <div class="row">耗时 <b>61.1s</b> ｜ 质量 <b>8/10</b> ｜ 中文 ✓<br>光影柔、景深自然、胶片氛围最强；轻微磨皮+手部细节软，无硬伤。</div>
+    </div>
+  </div>
+  <div class="card">
+    <img src="mengma_gpt-image-2.png" loading="lazy" alt="gpt-image-2">
+    <div class="meta">
+      <div class="model">gpt-image-2 <span class="badge good">兜底可用</span></div>
+      <div class="row">耗时 <b>59.9s</b>（最快）｜ 质量 <b>7.5–8/10</b> ｜ 中文 ✓<br>构图稳；皮肤过滑、发丝/书页边缘融合。</div>
+    </div>
+  </div>
+  <div class="card">
+    <img src="mengma_gpt-image-2.5-flare.png" loading="lazy" alt="2.5-flare">
+    <div class="meta">
+      <div class="model">gpt-image-2.5-flare</div>
+      <div class="row">耗时 <b>111.1s</b>（最慢）｜ 质量 <b>8/10</b> ｜ 中文 ✓<br>与 sunburst 同级质量但慢近一倍，性价比低。</div>
+    </div>
+  </div>
+  <div class="card">
+    <img src="mengma_gpt-image-2.6-sunburst.png" loading="lazy" alt="2.6-sunburst">
+    <div class="meta">
+      <div class="model">gpt-image-2.6-sunburst <span class="badge bad">2.6 不值</span></div>
+      <div class="row">耗时 <b>78.2s</b> ｜ 质量 <b>7.5/10</b> ｜ 中文 ✓<br>右手手指粘连、皮肤塑料感、花枝交界涂抹感。</div>
+    </div>
+  </div>
+  <div class="card">
+    <img src="mengma_gpt-image-2.6-flare.png" loading="lazy" alt="2.6-flare">
+    <div class="meta">
+      <div class="model">gpt-image-2.6-flare <span class="badge bad">垫底</span></div>
+      <div class="row">耗时 <b>88.5s</b> ｜ 质量 <b>7/10</b>（五张最低）｜ 中文 ✓<br>手关节僵硬、细节数码平滑、胶片颗粒感弱。</div>
+    </div>
+  </div>
+</div>
+<script>
+  document.querySelectorAll('.card img').forEach(img=>{
+    img.addEventListener('click',()=>{ window.open(img.src,'_blank'); });
+  });
+</script>
+</body>
+</html>
